@@ -28,6 +28,57 @@
 .gstar{grid-row:1;align-self:center;justify-self:center;z-index:5;color:#f5b301;font-size:17px;line-height:1;text-shadow:0 0 2px #fff,0 0 1px rgba(0,0,0,.5);pointer-events:none}
 
 .seg .c.warn{background:var(--warn,#b26a00);color:#fff}
+
+.wkbody{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--surface);font-family:Calibri,Aptos,"Segoe UI",Arial,sans-serif;font-size:14.5px;line-height:1.45;min-height:200px;outline:none}
+.wkbody:focus{border-color:var(--accent)}
+.wkbody li{margin:2px 0}
+
+.dtiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.dtile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.dtile b{font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}.dtile span{font-size:12.5px;color:var(--ink2);font-weight:600}.dtile small{font-size:11.5px;color:var(--ink3)}
+.dtile:hover,.dtile.on{border-color:var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 25%,transparent)}
+.dsum{font-size:13.5px;color:var(--ink2);margin:0 0 14px}
+.dfind ul{margin:0;padding-left:18px}.dfind li{margin:4px 0}
+.dbars{display:flex;flex-direction:column;gap:8px}
+.db{display:grid;grid-template-columns:170px minmax(0,1fr) 34px;gap:10px;align-items:center;font-size:13px}
+.db .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.db .num{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.db .stack{display:flex;height:12px;background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:6px;overflow:hidden}
+.db .stack i{display:block;height:100%}
+.dth{border-top:1px solid var(--line);padding:8px 0}.dth summary{display:flex;justify-content:space-between;cursor:pointer;font-size:13.5px;font-weight:600}
+.dth ul{margin:6px 0 0;padding-left:18px;font-size:12.5px;color:var(--ink2)}.dth li{margin:3px 0}
+.dtree{border-top:1px solid var(--line);padding:8px 0}.dtree summary{cursor:pointer;font-size:14px}
+.dws{margin:6px 0 8px 14px;border-left:2px solid var(--line);padding-left:10px}.dwsh{font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:2px}
+.dtask{display:flex;gap:6px;align-items:center;font-size:13px;padding:3px 0;color:var(--ink);text-decoration:none}.dtask:hover{color:var(--accent)}
+.ddot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.dtab{width:100%;border-collapse:collapse;font-size:13px}.dtab th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3);padding:6px 8px;border-bottom:1px solid var(--line)}
+.dtab td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.dtab tr{cursor:pointer}.dtab tr:hover td{background:var(--sunk,rgba(0,0,0,.03))}
+@media (max-width:900px){.dtiles{grid-template-columns:repeat(3,minmax(0,1fr))}.db{grid-template-columns:120px minmax(0,1fr) 30px}}
+@media (max-width:560px){.dtiles{grid-template-columns:repeat(2,minmax(0,1fr))}.dtab th:nth-child(n+3),.dtab td:nth-child(n+3){display:none}}
+
+.ovks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:4px 0 16px}
+.ovk{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}
+.ovk b{font-size:26px;line-height:1.15;color:var(--c);font-variant-numeric:tabular-nums}.ovk span{font-size:12.5px;color:var(--ink2);font-weight:600}
+button.ovk{font:inherit;text-align:left;cursor:pointer}button.ovk:hover{border-color:var(--c)}
+.ovk.on{background:color-mix(in srgb,var(--c) 10%,var(--surface));border-color:var(--c);box-shadow:0 0 0 1px var(--c)}
+.ovmeta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-6px 0 14px}.ovmeta .sp{flex:1}
+.ovchip{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:4px 6px 4px 12px;font-size:13px;font-weight:600}
+.linkbtn{all:unset;cursor:pointer;color:var(--accent);font-weight:600;padding:0 6px}
+.ovu b{font-weight:600;color:var(--ink3)}
+.ovsub{font-size:12px;font-weight:700;color:var(--ok);margin:12px 0 0;padding-top:10px;border-top:2px solid var(--line);letter-spacing:.02em}
+.ovdone{margin-top:10px;padding:9px 11px;border-radius:10px;background:color-mix(in srgb,var(--ok) 8%,var(--surface));font-size:12.5px;color:var(--ink2);line-height:1.6}
+.ovdone b{color:var(--ok)}.ovdone a{color:var(--ink3);font-size:12px}
+.ovgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.ovbox{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px}
+.ovh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.ovh h3{margin:0;font-size:19px}
+.ovbar{display:flex;height:8px;border-radius:5px;overflow:hidden;background:color-mix(in srgb,var(--line) 70%,transparent);margin:8px 0 6px}.ovbar i{display:block;height:100%}
+.ovrow{all:unset;box-sizing:border-box;display:flex;gap:9px;align-items:flex-start;width:100%;padding:9px 2px;border-top:1px solid var(--line);cursor:pointer}
+.ovrow:hover .ovt b{color:var(--accent)}
+.ovdot{width:9px;height:9px;border-radius:50%;flex:none;margin-top:6px}
+.ovt{display:flex;flex-direction:column;min-width:0;gap:1px}.ovt b{font-size:14px;font-weight:600;line-height:1.3}
+.ovs{font-size:12.5px;font-weight:600}
+.ovu{font-size:12px;color:var(--ink3);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}
+@media (max-width:1000px){.ovgrid{grid-template-columns:1fr}.ovks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.ovks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
 <title>24X CEO Follow-up</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -384,6 +435,7 @@ table.t td.n,table.t th.n{text-align:right}
 @media (max-width:640px){
   nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--surface);border-top:1px solid var(--line);justify-content:space-around;flex-wrap:nowrap;overflow-x:auto;padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
   nav.tabs a{padding:6px 8px;font-size:12px}
+  body #fbuser{position:static;margin:18px auto 84px;width:max-content;max-width:calc(100% - 24px);box-shadow:none}
   .actionbar{bottom:calc(52px + env(safe-area-inset-bottom,0px));padding-bottom:12px}
   .kpi b{font-size:24px}
   .row{grid-template-columns:minmax(0,1fr)}
@@ -407,7 +459,7 @@ table.t td.n,table.t th.n{text-align:right}
   </div>
 </header>
 <main class="gut" id="app">
-  <div class="empty">Loading tasks… If nothing appears, sign in to claude.ai and reopen this page.</div>
+  <div class="empty">Loading tasks…</div>
 </main>
 <div id="bar"></div>
 <div id="layer"></div>
@@ -506,8 +558,8 @@ async function resolveProfiles(){
 
 // ---------- routing ----------
 function routesFor(){
-  if(isCeo()) return [["ceo","CEO view"],["checklist","CEO checklist"],["week","Next 7 days"],["calendar","Calendar"],["tasks","All tasks"],["roadmap","Roadmap"],["insights","Insights"]];
-  if(S.isOwner) return [["follow","Follow-up"],["my","My tasks"],["ceo","CEO view"],["checklist","CEO checklist"],["week","Next 7 days"],["calendar","Calendar"],["tasks","All tasks"],["roadmap","Roadmap"],["insights","Insights"],["setup","Setup"]];
+  if(isCeo()) return [["overview","ภาพรวม"],["waiting","รอคุณ"],["dash","Dashboard"],["calendar","Calendar"],["tasks","All tasks"],["checklist",null],["ceo",null]];
+  if(S.isOwner) return [["follow","Follow-up"],["my","My tasks"],["dash","Dashboard"],["checklist","CEO checklist"],["week","Next 7 days"],["calendar","Calendar"],["tasks","All tasks"],["weekly","Weekly email"],["setup","Setup"]];
   return [["my","My tasks"],["week","Next 7 days"],["calendar","Calendar"],["tasks","All tasks"]];
 }
 const route = () => { const h=location.hash.replace("#",""), rs=routesFor().map(r=>r[0]); return rs.includes(h)?h:rs[0]; };
@@ -521,7 +573,7 @@ function render(force){
   const r=route();
   const waitN=S.tasks.filter(t=>eff(t)==="submitted").length + S.tasks.filter(t=>pendingReq(t)&&!isCancelled(t)).length;
   const myDue=S.tasks.filter(t=>myRole(t)&&ACTIVE.includes(eff(t))&&!pendingReq(t)&&["bad","warn"].includes(nextAction(t)[0])).length;
-  $("#nav").innerHTML=routesFor().map(([k,l])=>`<a href="#${k}" aria-current="${k===r?"page":"false"}">${l}${k==="ceo"&&waitN?`<span class="dot">${waitN}</span>`:""}${k==="my"&&myDue&&S.myNames?`<span class="dot">${myDue}</span>`:""}${k==="checklist"&&cqOpenN()?`<span class="dot">${cqOpenN()}</span>`:""}</a>`).join("");
+  $("#nav").innerHTML=routesFor().filter(([k,l])=>l).map(([k,l])=>`<a href="#${k}" aria-current="${k===r?"page":"false"}">${l}${k==="waiting"&&ceoWaitN()?`<span class="dot">${ceoWaitN()}</span>`:""}${k==="ceo"&&waitN?`<span class="dot">${waitN}</span>`:""}${k==="my"&&myDue&&S.myNames?`<span class="dot">${myDue}</span>`:""}${k==="checklist"&&cqOpenN()?`<span class="dot">${cqOpenN()}</span>`:""}</a>`).join("");
   renderWho();
   let h="";
   if(S.previewCeo) h+=`<div class="banner warn" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span><b>You are viewing as the CEO.</b> Try ticking and confirming: nothing is saved, and it resets when you leave.</span><button class="btn sm" data-act="exitpreview" style="margin-left:auto">Exit CEO view</button></div>`;
@@ -529,7 +581,7 @@ function render(force){
   else if(S.readonly) h+=`<div class="banner">You have view-only access. Ask the CEO Office for Contributor access to post updates.</div>`;
   if(S.loaded && S.db && !S.ceoId && S.isOwner && !S.previewCeo) h+=`<div class="banner warn">Approvals are off until you choose the CEO's account in <a href="#setup">Setup</a>.</div>`;
   if(!S.loaded){ $("#app").innerHTML=h+`<div class="empty">Loading tasks…</div>`; return; }
-  h += ({checklist:vCheck,ceo:vCeo,week:vWeek,calendar:vCal,my:vMy,follow:vFollow,tasks:vTasks,roadmap:vRoadmap,insights:vInsights,setup:vSetup})[r]();
+  h += ({checklist:vCheck,ceo:vCeo,week:vWeek,calendar:vCal,my:vMy,follow:vFollow,tasks:vTasks,roadmap:vRoadmap,insights:vInsights,dash:vDash,overview:vOverview,waiting:vWaiting,weekly:vWeekly,setup:vSetup})[r]();
   $("#app").innerHTML=h;
   renderBar(r);
   renderSheet();
@@ -542,9 +594,11 @@ function renderWho(){
 }
 function renderBar(r){
   const B=$("#bar");
-  const sel=[...S.sel].filter(id=>{const t=S.tasks.find(x=>x.id===id); return t && (S.ceoTab==="done"?eff(t)==="submitted":!!pendingReq(t));});
-  if(r!=="ceo"||!isCeo()||!sel.length||S.open){ B.innerHTML=""; return; }
-  const lbl = S.ceoTab==="done" ? `Confirm ${sel.length} completed` : `Approve ${sel.length} request(s)`;
+  const W=r==="waiting";
+  const sel=[...S.sel].filter(id=>{const t=S.tasks.find(x=>x.id===id); return t && (W?(eff(t)==="submitted"||!!pendingReq(t)):S.ceoTab==="done"?eff(t)==="submitted":!!pendingReq(t));});
+  if(!(r==="ceo"||W)||!isCeo()||!sel.length||S.open){ B.innerHTML=""; return; }
+  const nd=sel.filter(id=>eff(S.tasks.find(x=>x.id===id))==="submitted").length, nr=sel.length-nd;
+  const lbl = W ? [nd?`ยืนยันงานเสร็จ ${nd}`:"",nr?`อนุมัติคำขอ ${nr}`:""].filter(Boolean).join(" + ") : S.ceoTab==="done" ? `Confirm ${sel.length} completed` : `Approve ${sel.length} request(s)`;
   B.innerHTML=`<div class="actionbar gut"><div class="in"><span>${sel.length} selected</span><button class="btn ghost" data-act="clearsel" style="color:var(--bg)">Clear</button><button class="btn ok lg" data-act="bulkapprove">${lbl}</button></div></div>`;
 }
 
@@ -924,6 +978,251 @@ function ganttTip(cell){
 }
 document.addEventListener("mouseover", ev=>{ const c=ev.target.closest&&ev.target.closest("[data-gk]"); if(c) ganttTip(c); else if(!ev.target.closest||!ev.target.closest("#gtip")) ganttTip(null); });
 document.addEventListener("scroll", ()=>ganttTip(null), true);
+function ovTip(row){
+  let tip=document.getElementById("ovtip"); if(!tip){ tip=document.createElement("div"); tip.id="ovtip"; tip.className="gtip"; tip.hidden=true; document.body.appendChild(tip); }
+  if(!row||!window.matchMedia("(hover:hover)").matches){ tip.hidden=true; return; }
+  const t=S.tasks.find(x=>x.id===row.dataset.open); if(!t){ tip.hidden=true; return; }
+  const ups=(t.updates||[]).filter(x=>x.text&&!SKIPKIND.test(x.kind||"")).slice(-3).reverse();
+  const [c,txt]=ovState(t), tg=effTarget(t);
+  tip.innerHTML=`<div class="gth">${esc(t.ref||"")} ${esc(t.topic)}</div><div class="gtt"><span style="color:${c};font-weight:600">${txt}</span> · ${esc(t.pic||"")}${tg?` · กำหนดเสร็จ ${fmtD(tg)}`:""}</div>
+    ${ups.length?ups.map((u,i)=>`<div class="gti"><b>${fmtD(String(u.at).slice(0,10))}</b> <span class="hint">(${agoTh(u.at).replace("ล่าสุด ","")}) · ${esc(name(u.by))}</span><br>${esc(String(u.text).slice(0,i?160:400))}${String(u.text).length>(i?160:400)?"…":""}${u.next?`<br><span class="hint">ถัดไป: ${esc(u.next)}</span>`:""}</div>`).join(""):`<div class="gti hint">ยังไม่มีอัปเดต</div>`}
+    <div class="gtf">กดเพื่อดูรายละเอียดทั้งหมด</div>`;
+  tip.hidden=false;
+  const r=row.getBoundingClientRect(), tw=Math.min(380,window.innerWidth-24); tip.style.width=tw+"px";
+  let x=r.right+10; if(x+tw>window.innerWidth-12) x=r.left-tw-10; if(x<12) x=Math.max(12,Math.min(r.left,window.innerWidth-tw-12));
+  let y=r.top; y=Math.max(8,Math.min(y,window.innerHeight-tip.offsetHeight-8));
+  tip.style.left=x+"px"; tip.style.top=y+"px";
+}
+document.addEventListener("mouseover", ev=>{ const c=ev.target.closest&&ev.target.closest(".ovrow"); ovTip(S.open?null:c); });
+document.addEventListener("scroll", ()=>ovTip(null), true);
+document.addEventListener("click", ()=>ovTip(null), true);
+
+
+// ---------- Weekly email (CEO Office summary of the week's updates) ----------
+const SKIPKIND=/^(File added|Link added|Created|Brief edited)$/i;
+function weekRange(off){ const d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-((d.getDay()+6)%7)+7*(off||0)); const e=new Date(d); e.setDate(e.getDate()+6); return [d,e]; }
+function weekLabel(a){ const f=new Date(a); f.setDate(f.getDate()+4); const M=x=>x.toLocaleDateString("en-GB",{month:"short"});
+  return a.getMonth()===f.getMonth()?`${a.getDate()} - ${f.getDate()} ${M(f)} ${f.getFullYear()}`:`${a.getDate()} ${M(a)} - ${f.getDate()} ${M(f)} ${f.getFullYear()}`; }
+function weeklyData(){
+  const [a,b]=weekRange(S.wkOff||0), k0=localKey(a), k1=localKey(b), mine=(S.wkScope||"mine")==="mine";
+  const inWk=iso=>{ if(!iso) return false; const k=localKey(new Date(iso)); return k>=k0&&k<=k1; };
+  const pool=S.tasks.filter(t=>!mine||myRole(t));
+  const rows=pool.map(t=>{ const ups=(t.updates||[]).filter(u=>u.text&&!SKIPKIND.test(u.kind||"")&&inWk(u.at)).sort((x,y)=>String(x.at).localeCompare(String(y.at)));
+    return {t,ups}; }).filter(r=>r.ups.length);
+  const closed=pool.filter(t=>["failed","cancelled"].includes(eff(t)) && inWk(t.request?.at||t.lastUpdateAt));
+  const quiet=pool.filter(t=>ACTIVE.includes(eff(t)) && !rows.some(r=>r.t.id===t.id));
+  return {a,b,rows,closed,quiet};
+}
+// Short, scannable wording: latest point first, no dates or filler, capped length.
+function brief(text,maxW){
+  let x=String(text||"").replace(/\s+/g," ").trim()
+    .replace(/^(\d{1,2}\s*[A-Za-z]{3,9}\.?\s*\d{0,4}|\d{1,2}\/\d{1,2}(\/\d{2,4})?)\s*[:\-–]\s*/,"")
+    .replace(/^((weekly |daily )?update[ds]?|today|this week|fyi)\s*[:;,\-–]?\s*/i,"")
+    .replace(/\b(just|basically|actually|currently|already)\s+/gi,"")
+    .replace(/\b(we|i) (have|has|had) /gi,"")
+    .replace(/\s*New finish date:[^.()]*(\([^)]*\))?\.?/gi,"").replace(/\s*Reason:[^.]*\.?/gi,"").replace(/^(n\/?a|-)\s*[.,]?\s*/i,"").trim().replace(/\bin order to\b/gi,"to").replace(/\bat the moment\b/gi,"now");
+  x=x.replace(/(^|\s)\d{1,2}[.)]\s+/g,"; ").replace(/^;\s*/,"").replace(/\b(ex|e\.g|i\.e|etc|vs|approx)\./gi,"$1\u2024");
+  const parts=x.split(/(?<=[.!?;])\s+/).map(p=>p.replace(/[;]$/,"").trim()).filter(Boolean); x=parts.slice(0,2).join("; ").replace(/\.;/g,";");
+  const w=x.split(" "); if(w.length>maxW) x=w.slice(0,maxW).join(" ").replace(/[,;:]$/,"")+"…";
+  if(x.length>maxW*7) x=x.slice(0,maxW*7).replace(/\s+\S*$/,"")+"…";
+  return x.replace(/\u2024/g,".").replace(/\.$/,"");
+}
+function weeklyHtml(d){
+  const greet=S.wkTo??(()=>{ try{ return localStorage.getItem("wkTo")||"K.Pal"; }catch(e){ return "K.Pal"; } })();
+  const groups=[["VERTE",r=>r.t.bu==="VERTE"],["IES",r=>r.t.bu==="IES"],["Other projects",r=>r.t.bu!=="VERTE"&&r.t.bu!=="IES"]];
+  const line=r=>{ const t=r.t, e=eff(t), h=health(t), last=r.ups[r.ups.length-1];
+    const pts=[...r.ups].reverse().map(u=>brief(u.text,28)).filter(Boolean);
+    let txt=pts[0]||""; if(pts[1] && txt.split(" ").length<10) txt=brief(pts[1],14)+"; "+txt;
+    if(last.next && !txt.toLowerCase().includes(String(last.next).toLowerCase().slice(0,20))) txt+=`${txt?" → ":""}Next: ${brief(last.next,14)}${last.nextDate?` (by ${fmtD(last.nextDate)})`:""}`;
+    const tag= e==="submitted"?" <i>(Completed, awaiting CEO confirmation)</i>" : e==="completed"?" <i>(Completed)</i>" : ACTIVE.includes(e)&&h.delayed?` <i>(Delayed, new date ${fmtD(h.expected)})</i>`:"";
+    return `<li><b>${esc(t.topic)}:</b> ${esc(txt)}${tag}</li>`; };
+  let n=0, body="";
+  groups.forEach(([g,fn])=>{ const rs=d.rows.filter(fn); if(!rs.length) return; n++;
+    body+=`<p style="margin:12px 0 4px"><b>${n}. ${g}</b></p><ul style="margin:0 0 0 18px;padding:0">${rs.map(line).join("")}</ul>`; });
+  if(d.closed.length){ n++; body+=`<p style="margin:12px 0 4px"><b>${n}. Not achieved / cancelled</b></p><ul style="margin:0 0 0 18px;padding:0">${d.closed.map(t=>`<li><b>${esc(t.topic)}:</b> ${eff(t)==="failed"?"Not achieved":"Cancelled"}${t.request?.reason?`. ${esc(t.request.reason)}`:""}</li>`).join("")}</ul>`; }
+  const url=location.origin.includes("claude.ai")?location.href.split("#")[0]:location.origin+location.pathname;
+  return `<p>Dear ${esc(greet)} ka,</p><p style="margin-left:24px">Please find a summary of this week's key progress/updates below.</p>${body||`<p><i>No updates were logged this week.</i></p>`}<p style="margin-top:16px"><b>CEO office task tracking portal:</b> <a href="${esc(url)}">${esc(url)}</a></p>`;
+}
+function vWeekly(){
+  const d=weeklyData(), key=`${S.wkOff||0}|${S.wkScope||"mine"}`, dr=S.wkDraft&&S.wkDraft.key===key?S.wkDraft:null;
+  const subj=dr?.subj??`[CEO office] Update work progress ${weekLabel(d.a)}`;
+  return `<div class="pagehead"><div><h2>Weekly email</h2><p>A draft built from the updates logged this week. Edit it here if needed, then copy it into Outlook. Nothing is sent automatically.</p></div></div>
+  <div class="filters">
+    <button class="btn sm" data-wk="-1" aria-label="Previous week">‹</button><b style="min-width:150px;text-align:center">${weekLabel(d.a)}</b><button class="btn sm" data-wk="1" aria-label="Next week">›</button><button class="btn sm ghost" data-wk="0">This week</button>
+    <div class="seg" role="group" aria-label="Which tasks"><button data-wkscope="mine" aria-pressed="${(S.wkScope||"mine")==="mine"}">My tasks (PIC or support)</button><button data-wkscope="all" aria-pressed="${S.wkScope==="all"}">All tasks</button></div>
+    <label class="hint" style="display:flex;gap:6px;align-items:center;margin:0">To <input id="wkto" value="${esc(S.wkTo??(()=>{ try{ return localStorage.getItem("wkTo")||"K.Pal"; }catch(e){ return "K.Pal"; } })())}" style="width:110px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit"></label>
+  </div>
+  ${d.quiet.length?`<div class="banner warn"><b>${d.quiet.length} open task${d.quiet.length>1?"s have":" has"} no update this week</b> and ${d.quiet.length>1?"are":"is"} not in the email: ${d.quiet.map(t=>`<a href="#weekly" data-open="${esc(t.id)}">${esc(t.ref||"")} ${esc(t.topic)}</a>`).join(", ")}. Post an update first if ${d.quiet.length>1?"they belong":"it belongs"} in this week's summary.</div>`:""}
+  <div class="card">
+    <div class="fld"><label for="wksubj">Subject</label><input id="wksubj" value="${esc(subj)}"></div>
+    <div class="fld"><span class="lbl">Email (click to edit)</span><div id="wkbody" class="wkbody" contenteditable="true" data-key="${esc(key)}">${dr?.html??weeklyHtml(d)}</div></div>
+    ${dr?`<p class="hint" style="margin:0 0 8px">Showing your edited draft. <a href="#weekly" data-act="wkreset">Rebuild from the latest updates</a></p>`:""}
+    <div class="actions"><button class="btn primary" data-act="wkcopy">Copy email</button><button class="btn" data-act="wkmail">Open in Outlook</button><span class="hint" id="wkmsg" style="margin:0"></span></div>
+    <p class="hint" style="margin:8px 0 0">Copy keeps the bold and bullets when you paste into Outlook. "Open in Outlook" starts a new email with plain text.</p>
+  </div>`;
+}
+
+
+// ---------- Dashboard (BI-style summary of every CEO-assigned task) ----------
+const DST={done:["Confirmed","var(--ok)"],wait:["Completed, to confirm","var(--ok-mid)"],open:["Open, on track","var(--info)"],late:["Delayed","var(--bad)"],failed:["Not achieved","#7d2222"],cancelled:["Cancelled","var(--ink3)"]};
+function dState(t){ const e=eff(t); if(e==="completed") return "done"; if(e==="submitted") return "wait"; if(e==="failed") return "failed"; if(e==="cancelled") return "cancelled"; return health(t).delayed?"late":"open"; }
+const THEMES=[["Priorities changed / deprioritised",/priorit|postpone|other (project|task)|hold|later|next year|2027/i],["People availability / workload",/workload|resource|availab|conflict|schedule|busy|leave|no time|can't find time|cancel+ed/i],["Waiting on input or decision",/wait|pending|confirm|feedback|approv|decision|info|data|not (yet )?(provided|complete)|no follow/i],["Scope or plan changed",/scope|plan|revise|breakdown|add(ed)?|additional|change|re-?align|too tight/i],["System / IT dependency",/system|\bit\b|dev|config|tool|erp|website|platform|vendor/i]];
+const theme=r=>{ for(const [n,re] of THEMES) if(re.test(r)) return n; return "Other"; };
+function vDash(){
+  const F=S.dash=S.dash||{};
+  const all=S.tasks.filter(t=>(!F.bu||t.bu===F.bu)&&(!F.pillar||(t.pillar||"—")===F.pillar)&&(!F.cat||(t.category||"—")===F.cat));
+  const st=a=>{ const o={done:0,wait:0,open:0,late:0,failed:0,cancelled:0}; a.forEach(t=>o[dState(t)]++); return o; };
+  const T=st(all), n=all.length, active=T.open+T.late, closedBase=n-T.cancelled;
+  const pct=(a,b)=>b?Math.round(a/b*100)+"%":"—";
+  const issue=t=>(t.forecastLog||[]).length>0||dState(t)==="late"||dState(t)==="failed";
+  const bars=(rows,max)=>`<div class="dbars">${rows.map(r=>`<div class="db"${r.click?` data-dset="${r.click}"`:""}><span class="lab" title="${esc(r.k)}">${esc(r.k)}</span><div class="stack">${Object.keys(DST).map(k=>r.o[k]?`<i style="width:${r.o[k]/max*100}%;background:${DST[k][1]}" title="${DST[k][0]}: ${r.o[k]}"></i>`:"").join("")}</div><span class="num">${r.n}</span></div>`).join("")}</div>`;
+  const group=(key)=>{ const m={}; all.forEach(t=>{ const k=key(t)||"—"; (m[k]=m[k]||[]).push(t); }); return Object.entries(m).map(([k,a])=>({k,n:a.length,o:st(a),iss:a.filter(issue).length})).sort((x,y)=>y.n-x.n); };
+  const byCat=group(t=>t.category), byBu=group(t=>t.bu), byPil=group(t=>t.pillar);
+  const maxCat=Math.max(1,...byCat.map(r=>r.n));
+  const risk=byCat.filter(r=>r.n>=2).map(r=>({...r,rate:r.iss/r.n})).sort((a,b)=>b.rate-a.rate||b.iss-a.iss);
+  // reasons for delay / failure
+  const reasons=[]; all.forEach(t=>{ (t.forecastLog||[]).forEach(f=>f.reason&&reasons.push({t,r:f.reason,k:"Re-dated"})); if(["failed","cancelled"].includes(eff(t))&&t.request?.reason) reasons.push({t,r:t.request.reason,k:eff(t)==="failed"?"Not achieved":"Cancelled"}); });
+  const thm={}; reasons.forEach(x=>{ const k=theme(x.r); (thm[k]=thm[k]||[]).push(x); });
+  const thRows=Object.entries(thm).sort((a,b)=>b[1].length-a[1].length);
+  // monthly trend (last 6 months)
+  const months=[]; { const d=new Date(); for(let i=5;i>=0;i--){ const x=new Date(d.getFullYear(),d.getMonth()-i,1); months.push(x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")); } }
+  const assigned=months.map(m=>all.filter(t=>(t.start||String(t.createdAt||"")).slice(0,7)===m).length);
+  const finished=months.map(m=>all.filter(t=>["done","wait"].includes(dState(t))&&String(t.completion?.submittedAt||"").slice(0,7)===m).length);
+  const mx=Math.max(1,...assigned,...finished);
+  // findings
+  const top=byCat[0], worst=risk.find(r=>r.iss>0), topTh=thRows[0];
+  const buLate=byBu.filter(r=>r.o.late).sort((a,b)=>b.o.late-a.o.late)[0];
+  const pm={}; all.filter(t=>["open","late"].includes(dState(t))).forEach(t=>picList(t).forEach(p=>pm[p]=(pm[p]||0)+1)); const busy=Object.entries(pm).sort((a,b)=>b[1]-a[1])[0];
+  const finds=[
+    top&&`<b>Most assigned type of work:</b> ${esc(top.k)} (${top.n} of ${n}, ${pct(top.n,n)}), followed by ${byCat.slice(1,3).map(r=>`${esc(r.k)} (${r.n})`).join(" and ")}.`,
+    worst&&`<b>Hardest to land:</b> ${esc(worst.k)}, where ${worst.iss} of ${worst.n} tasks (${pct(worst.iss,worst.n)}) slipped, were re-dated or were not achieved.`,
+    topTh&&`<b>Most common reason for slippage:</b> ${esc(topTh[0])} (${topTh[1].length} of ${reasons.length} recorded reasons).`,
+    buLate&&`<b>Delays sit mostly in ${esc(buLate.k)}:</b> ${buLate.o.late} of ${T.late} delayed tasks.`,
+    busy&&`<b>Heaviest open load:</b> ${esc(busy[0])} leads ${busy[1]} open task${busy[1]>1?"s":""}.`
+  ].filter(Boolean);
+  // linkage tree: pillar -> workstream -> tasks
+  const tree={}; all.forEach(t=>{ const p=t.pillar||"No pillar", w=t.workstream||"No workstream"; ((tree[p]=tree[p]||{})[w]=tree[p][w]||[]).push(t); });
+  const dot=t=>`<i class="ddot" style="background:${DST[dState(t)][1]}" title="${DST[dState(t)][0]}"></i>`;
+  const list=F.list?all.filter(t=>F.list==="issue"?issue(t):dState(t)===F.list):[];
+  const opt=(arr,cur)=>arr.map(v=>`<option ${cur===v?"selected":""}>${esc(v)}</option>`).join("");
+  const uniq=f=>[...new Set(S.tasks.map(f).map(x=>x||"—"))].sort();
+  const tile=(k,label,v,sub)=>`<button class="dtile ${F.list===k?"on":""}" data-dlist="${k}" style="--c:${DST[k]?.[1]||"var(--accent)"}"><b>${v}</b><span>${label}</span>${sub?`<small>${sub}</small>`:""}</button>`;
+  return `<div class="pagehead"><div><h2>Dashboard</h2><p>Every CEO-assigned task in one view: what is finished, what is late, what failed, and where the work clusters. Click a tile, bar or task to dig in.</p></div></div>
+  <div class="filters">
+    <select data-dfilter="bu"><option value="">All BUs</option>${opt(uniq(t=>t.bu),F.bu)}</select>
+    <select data-dfilter="pillar"><option value="">All pillars</option>${opt(uniq(t=>t.pillar),F.pillar)}</select>
+    <select data-dfilter="cat"><option value="">All types of work</option>${opt(uniq(t=>t.category),F.cat)}</select>
+    ${F.bu||F.pillar||F.cat?`<button class="btn sm ghost" data-dclear="1">Clear filters</button>`:""}
+    <span class="hint" style="margin:0 0 0 auto">${n} task${n===1?"":"s"}</span>
+  </div>
+  <div class="dtiles">
+    ${tile("done","Confirmed by CEO",T.done)}
+    ${tile("wait","Completed, to confirm",T.wait)}
+    ${tile("open","Open, on track",T.open)}
+    ${tile("late","Delayed now",T.late,active?`${pct(T.late,active)} of open work`:"")}
+    ${tile("failed","Not achieved",T.failed)}
+    ${tile("cancelled","Cancelled",T.cancelled)}
+  </div>
+  <div class="dsum"><b>${pct(T.done+T.wait,closedBase)}</b> of assigned work is finished · <b>${all.filter(t=>(t.forecastLog||[]).length).length}</b> tasks have been re-dated at least once · <b>${pct(all.filter(issue).length,n)}</b> hit a problem (re-dated, delayed or not achieved)</div>
+  ${F.list?`<section class="card"><h4>${F.list==="issue"?"Tasks that hit a problem":DST[F.list][0]} · ${list.length} <button class="btn sm ghost" data-dlist="${F.list}" style="float:right">Close list</button></h4>${list.length?`<table class="dtab"><thead><tr><th>Task</th><th>PIC</th><th>BU</th><th>Type</th><th>Agreed date</th><th>Note</th></tr></thead><tbody>${list.map(t=>{ const h=health(t); return `<tr data-open="${esc(t.id)}"><td><span class="ref">${esc(t.ref||"")}</span> <b>${esc(t.topic)}</b></td><td>${esc(t.pic||"")}</td><td>${esc(t.bu||"")}</td><td>${esc(t.category||"—")}</td><td>${fmtD(effTarget(t))}</td><td>${dState(t)==="late"?`<span style="color:var(--bad)">${h.lateBy?h.lateBy+" days late · ":""}new ${fmtD(h.expected)}</span>`:["failed","cancelled"].includes(eff(t))?esc(t.request?.reason||""):esc(brief(lastUpdate(t)?.text||"",14))}</td></tr>`; }).join("")}</tbody></table>`:`<div class="empty">None.</div>`}</section>`:""}
+  <section class="card dfind"><h4>What the data says</h4><ul>${finds.map(f=>`<li>${f}</li>`).join("")||"<li>Not enough data yet.</li>"}</ul></section>
+  <div class="legend">${Object.values(DST).map(([l,c])=>`<span><i style="background:${c}"></i>${l}</span>`).join("")}</div>
+  <div class="grid2">
+    <section class="card"><h4>What the CEO assigns: by type of work</h4>${bars(byCat,maxCat)}</section>
+    <section class="card"><h4>Where work gets stuck</h4><p class="hint" style="margin:0 0 8px">Share of each type that was re-dated, is delayed now, or was not achieved (types with 2+ tasks).</p>
+      <div class="dbars">${risk.map(r=>`<div class="db"><span class="lab" title="${esc(r.k)}">${esc(r.k)}</span><div class="stack"><i style="width:${r.rate*100}%;background:${r.rate>=.5?"var(--bad)":r.rate>=.25?"var(--warn)":"var(--ok-mid)"}"></i></div><span class="num">${Math.round(r.rate*100)}%</span></div>`).join("")||`<div class="empty">No data.</div>`}</div></section>
+  </div>
+  <div class="grid2">
+    <section class="card"><h4>By BU</h4>${bars(byBu,Math.max(1,...byBu.map(r=>r.n)))}<h4 style="margin-top:12px">By strategic pillar</h4>${bars(byPil,Math.max(1,...byPil.map(r=>r.n)))}</section>
+    <section class="card"><h4>Why work slips</h4><p class="hint" style="margin:0 0 8px">Grouped from the reasons typed when a date was moved or a task was closed.</p>
+      ${thRows.length?thRows.map(([k,a])=>`<details class="dth"><summary><span>${esc(k)}</span><b>${a.length}</b></summary><ul>${a.slice(0,8).map(x=>`<li><a href="#dash" data-open="${esc(x.t.id)}">${esc(x.t.ref||"")} ${esc(x.t.topic)}</a> · <i>${esc(x.k)}</i>: ${esc(x.r)}</li>`).join("")}</ul></details>`).join(""):`<div class="empty">No reasons recorded yet.</div>`}</section>
+  </div>
+  <section class="card"><h4>Assigned vs finished, last 6 months</h4>
+    <div class="cols">${months.map((m,i)=>`<div class="col"><i style="height:${assigned[i]/mx*100}%;background:var(--info)" title="Assigned: ${assigned[i]}"></i><i style="height:${finished[i]/mx*100}%;background:var(--ok)" title="Finished: ${finished[i]}"></i></div>`).join("")}</div>
+    <div class="collab">${months.map((m,i)=>`<span>${new Date(m+"-01T00:00:00").toLocaleDateString("en-GB",{month:"short"})} · ${assigned[i]}/${finished[i]}</span>`).join("")}</div>
+    <div class="legend" style="margin-top:6px"><span><i style="background:var(--info)"></i>Assigned (by start month)</span><span><i style="background:var(--ok)"></i>Finished (by completion month)</span></div></section>
+  <section class="card"><h4>How tasks link: pillar → workstream → task</h4>
+    ${Object.entries(tree).sort((a,b)=>Object.values(b[1]).flat().length-Object.values(a[1]).flat().length).map(([p,ws])=>{ const ts=Object.values(ws).flat(), o=st(ts);
+      return `<details class="dtree"><summary><b>${esc(p)}</b> <span class="hint">${ts.length} tasks · ${o.done+o.wait} finished · ${o.late} delayed · ${o.failed} not achieved</span></summary>${Object.entries(ws).sort((a,b)=>b[1].length-a[1].length).map(([w,a])=>`<div class="dws"><div class="dwsh">${esc(w)} <span class="hint">${a.length}</span></div>${a.map(t=>`<a class="dtask" href="#dash" data-open="${esc(t.id)}">${dot(t)}<span class="ref">${esc(t.ref||"")}</span> ${esc(t.topic)} <span class="hint">· ${esc(t.pic||"")} · ${esc(t.bu||"")}</span></a>`).join("")}</div>`).join("")}</details>`; }).join("")}
+  </section>`;
+}
+
+
+// ---------- CEO: Overview (ภาพรวม) and Waiting for you (รอคุณ) ----------
+const thD = iso => iso ? new Date(String(iso).slice(0,10)+"T00:00:00").toLocaleDateString("th-TH",{day:"numeric",month:"short"}) : "";
+function ceoWaitLists(){
+  const T=S.tasks;
+  const done=T.filter(t=>eff(t)==="submitted").sort((a,b)=>(a.completion?.submittedAt||"").localeCompare(b.completion?.submittedAt||""));
+  const reqs=T.filter(t=>pendingReq(t)&&!isCancelled(t)&&eff(t)!=="completed").sort((a,b)=>a.request.at.localeCompare(b.request.at));
+  const help=T.filter(t=>ACTIVE.includes(eff(t))&&(lastUpdate(t)?.needCeo||lastHealth(t)==="blocked"));
+  return {done,reqs,help};
+}
+function ceoWaitN(){ const w=ceoWaitLists(); return w.done.length+w.reqs.length+w.help.length+(typeof cqOpenN==="function"?cqOpenN():0); }
+function ovState(t){ const e=eff(t), h=health(t);
+  if(e==="submitted") return ["var(--ok)","เสร็จแล้ว รอคุณยืนยัน"];
+  if(h.delayed) return ["var(--bad)",`${h.lateBy?`ช้า ${h.lateBy} วัน`:"คาดว่าจะช้า"}${h.expected&&h.expected!==effTarget(t)?` · เสร็จใหม่ ${thD(h.expected)}`:""}`];
+  if(lastHealth(t)==="blocked"||lastUpdate(t)?.needCeo) return ["var(--bad)","ติดปัญหา / ขอความช่วยเหลือ"];
+  if(h.stale) return ["var(--warn)",`ไม่มี update ${h.staleDays} วัน`];
+  if(notStarted(t)) return ["var(--ink3)",effTarget(t)?`ยังไม่เริ่ม · ครบกำหนด ${thD(effTarget(t))}`:"ยังไม่เริ่ม · ยังไม่กำหนดวัน"];
+  return ["var(--info)",effTarget(t)?`ตามแผน · ครบกำหนด ${thD(effTarget(t))}`:"ตามแผน"];
+}
+function updAge(t){ const u=lastUpdate(t), at=u?.at||t.createdAt; return at?Math.floor((Date.now()-Date.parse(at))/864e5):0; }
+function agoTh(iso){ const d=Math.floor((Date.now()-Date.parse(iso))/864e5); return d<=0?"วันนี้":d===1?"เมื่อวาน":`ล่าสุด ${d} วันที่แล้ว`; }
+function ovPass(t){ const F=S.ovF, h=health(t); if(!F) return true;
+  if(F==="late") return h.delayed; if(F==="ns") return notStarted(t); if(F==="prog") return !notStarted(t);
+  if(F==="help") return lastHealth(t)==="blocked"||!!lastUpdate(t)?.needCeo; if(F==="stale") return updAge(t)>7; return true; }
+function ovRank(t){ const h=health(t), e=eff(t); return e==="submitted"?3:h.delayed?0:(lastHealth(t)==="blocked"||lastUpdate(t)?.needCeo)?1:h.stale?2:notStarted(t)?5:4; }
+function vOverview(){
+  const T=S.tasks, open=T.filter(t=>ACTIVE.includes(eff(t)));
+  const late=open.filter(t=>health(t).delayed), prog=open.filter(t=>!notStarted(t)), ns=open.filter(notStarted);
+  const wk=Date.now()-7*864e5, doneWk=T.filter(t=>["submitted","completed"].includes(eff(t))&&Date.parse(t.completion?.submittedAt||0)>=wk);
+  const W=ceoWaitN(), F=S.ovF||"";
+  const bus=["VERTE","IES","Group",...new Set(T.map(t=>t.bu).filter(b=>b&&!["VERTE","IES","Group"].includes(b)))];
+  const box=bu=>{
+    const all=T.filter(t=>(t.bu||"Group")===bu && !["cancelled"].includes(eff(t)));
+    const show=all.filter(t=>ACTIVE.includes(eff(t))&&ovPass(t)).sort((a,b)=>ovRank(a)-ovRank(b)||(health(b).lateBy-health(a).lateBy)||String(effTarget(a)||"9").localeCompare(String(effTarget(b)||"9")));
+    const o={ok:all.filter(t=>eff(t)==="completed").length,wait:all.filter(t=>eff(t)==="submitted").length,late:all.filter(t=>health(t).delayed).length,stale:all.filter(t=>ACTIVE.includes(eff(t))&&!health(t).delayed&&health(t).stale).length};
+    o.on=all.filter(t=>ACTIVE.includes(eff(t))).length-o.late-o.stale; o.fail=all.filter(t=>eff(t)==="failed").length;
+    const tot=Math.max(1,all.length), seg=(v,c)=>v?`<i style="width:${v/tot*100}%;background:${c}"></i>`:"";
+    const lim=S.ovAll&&S.ovAll[bu]?999:6;
+    const recent=F?[]:all.filter(t=>["submitted","completed"].includes(eff(t))&&Date.parse(t.completion?.submittedAt||0)>=wk).sort((a,b)=>(b.completion?.submittedAt||"").localeCompare(a.completion?.submittedAt||""));
+    const recentRows=recent.map(t=>{ const c=eff(t)==="completed"; return `<button class="ovrow" data-open="${esc(t.id)}"><i class="ovdot" style="background:var(--ok)"></i><span class="ovt"><b>${esc(t.topic)}</b><span class="ovs" style="color:var(--ok)">${c?"✓ CEO ยืนยันแล้ว":"เสร็จแล้ว รอคุณยืนยัน"} · ${esc(t.pic||"")}</span><span class="ovu"><b>ส่งงาน ${thD(t.completion.submittedAt)}</b>${t.completion?.note?` · ${esc(t.completion.note)}`:""}</span></span></button>`; }).join("");
+    const rows=show.slice(0,lim).map(t=>{ const [c,txt]=ovState(t), lu=lastUpdate(t);
+      return `<button class="ovrow" data-open="${esc(t.id)}"><i class="ovdot" style="background:${c}"></i><span class="ovt"><b>${esc(t.topic)}</b><span class="ovs" style="color:${c==="var(--info)"||c==="var(--ink3)"?"var(--ink3)":c}">${txt} · ${esc(t.pic||"")}</span>${lu?`<span class="ovu"><b ${updAge(t)>7?'style="color:var(--warn)"':""}>${thD(lu.at)}:</b> ${esc(String(lu.text).replace(/\s+/g," ").replace(/New finish date:[^.]*\.?/,"").trim())}</span>`:`<span class="ovu"><b>ยังไม่มีอัปเดต</b></span>`}</span></button>`; }).join("");
+    return `<section class="ovbox"><div class="ovh"><h3>${esc(bu)}</h3><span class="hint">เปิดอยู่ ${all.filter(t=>ACTIVE.includes(eff(t))).length} · ช้า ${o.late} · รอคุณ ${o.wait}</span></div>
+      <div class="ovbar">${seg(o.ok,"var(--ok)")}${seg(o.wait,"var(--ok-mid)")}${seg(o.on,"var(--info)")}${seg(o.stale,"var(--warn)")}${seg(o.late,"var(--bad)")}${seg(o.fail,"#7d2222")}</div>
+      ${rows||`<div class="empty" style="padding:14px">${S.ovF?"ไม่มีงานในกลุ่มนี้":"ไม่มีงานเปิด"}</div>`}
+      ${show.length>6?`<button class="btn sm ghost" data-ovall="${esc(bu)}">${lim===6?`ดูทั้งหมด ${show.length} งาน ▾`:"ย่อ ▴"}</button>`:""}
+      ${recentRows?`<div class="ovsub">เสร็จใน 7 วันที่ผ่านมา (${recent.length})</div>${recentRows}`:""}
+      <div class="ovdone"><b>งานเสร็จแล้วทั้งหมด ${o.ok+o.wait}</b> · CEO ยืนยันแล้ว ${o.ok} · รอยืนยัน ${o.wait}${o.wait?`<br><a href="#waiting">(งานที่รอยืนยันแสดงอยู่ในแท็บ รอคุณ →)</a>`:""}</div></section>`; };
+  const stale=open.filter(t=>updAge(t)>7), help=open.filter(t=>lastHealth(t)==="blocked"||lastUpdate(t)?.needCeo);
+  const kp=(v,l,c,f)=>`<button class="ovk ${F===f?"on":""}" data-ovf="${f}" aria-pressed="${F===f}" style="--c:${c}"><b>${v}</b><span>${l}</span></button>`;
+  const FL={prog:"กำลังดำเนินการ",ns:"ยังไม่เริ่ม",late:"ล่าช้า",help:"ติดปัญหา / ขอความช่วยเหลือ",stale:"ไม่มีอัปเดตเกิน 7 วัน"};
+  return `<div class="pagehead"><div><p class="hint" style="margin:0">${new Date().toLocaleDateString("th-TH",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</p><h2>${W?`รอคุณ <span style="color:var(--bad)">${W} เรื่อง</span> · `:""}งานช้า <span style="color:${late.length?"var(--bad)":"inherit"}">${late.length}</span> จาก ${open.length} งานที่เปิดอยู่</h2></div></div>
+  <div class="ovks">${kp(open.length,"งานที่เปิดอยู่ทั้งหมด","var(--ink2)","")}${kp(prog.length,"กำลังดำเนินการ","var(--info)","prog")}${kp(ns.length,"ยังไม่เริ่ม","var(--ink3)","ns")}${kp(late.length,"ล่าช้า","var(--bad)","late")}${kp(help.length,"ติดปัญหา / ขอความช่วยเหลือ","#7d2222","help")}${kp(stale.length,"ไม่มีอัปเดตเกิน 7 วัน","var(--warn)","stale")}</div>
+  <div class="ovmeta">${F?`<span class="ovchip">กำลังกรอง: ${FL[F]} <button class="linkbtn" data-ovf="">✕ ล้าง</button></span>`:`<span class="hint">กดที่ตัวเลขเพื่อกรองงาน</span>`}<span class="sp"></span><span class="hint">เสร็จใน 7 วันที่ผ่านมา <b style="color:var(--ok)">${doneWk.length}</b> งาน${W?` · <a href="#waiting">รอคุณ ${W} เรื่อง →</a>`:""}</span></div>
+  <div class="ovgrid">${bus.filter(b=>T.some(t=>(t.bu||"Group")===b)).map(box).join("")}</div>
+  <div class="legend" style="margin-top:8px"><span><i style="background:var(--ok)"></i>ยืนยันแล้ว</span><span><i style="background:var(--ok-mid)"></i>เสร็จ รอยืนยัน</span><span><i style="background:var(--info)"></i>ตามแผน</span><span><i style="background:var(--warn)"></i>ไม่มี update</span><span><i style="background:var(--bad)"></i>ล่าช้า</span></div>`;
+}
+function ceoRow(t,kind){
+  const sel=S.sel.has(t.id), pr=t.request;
+  const desc = kind==="req" ? (pr.type==="cancel"?`<b>ขอยกเลิก:</b> ${esc(pr.reason)}`:pr.type==="failed"?`<b>ขอปิดว่าไม่สำเร็จ:</b> ${esc(pr.reason)}`:`<b>ขอเลื่อนเป็น ${fmtD(pr.newTarget)}</b> (เดิม ${fmtD(effTarget(t))}): ${esc(pr.reason)}`)
+    : kind==="done" ? esc(t.completion?.note||t.objective||"") : esc(lastUpdate(t)?.text||"");
+  const meta = kind==="req" ? `${esc(t.pic||"")} · ${esc(t.bu||"")} · ขอเมื่อ ${thD(pr.at)}` : kind==="done" ? `${esc(t.pic||"")} · ${esc(t.bu||"")} · ส่งงานเมื่อ ${thD(t.completion?.submittedAt)}${effTarget(t)?` · กำหนด ${fmtD(effTarget(t))}`:""}` : `${esc(t.pic||"")} · ${esc(t.bu||"")} · ${thD(lastUpdate(t)?.at)}`;
+  return `<div class="arow ${sel?"sel":""}">${kind!=="help"?`<input type="checkbox" data-sel="${t.id}" ${sel?"checked":""} aria-label="Select ${esc(t.topic)}">`:`<span></span>`}
+    <div class="body" data-open="${t.id}"><div class="ttl">${esc(t.topic)}</div><div class="desc">${desc}</div><div class="meta"><span class="ref">${esc(t.ref||"")}</span>${meta}</div>${kind==="done"?thumbs(t):""}</div>
+    <div class="acts"><button class="btn sm" data-open="${t.id}">${kind==="help"?"ตอบ / ดู":"เปิดดู"}</button></div></div>`;
+}
+function vWaiting(){
+  const {done,reqs,help}=ceoWaitLists(), cq=typeof cqOpenN==="function"?cqOpenN():0;
+  const sec=(title,hint,list,kind,empty)=>`<section class="block"><div class="block-h"><h3>${title}</h3><span class="n">${list.length}</span><span class="hint">${hint}</span>${kind!=="help"&&list.length&&isCeo()?`<span class="sp"></span><button class="btn sm" data-act="selall" data-kind="${kind}">เลือกทั้งหมด</button>`:""}</div><div class="list">${list.map(t=>ceoRow(t,kind)).join("")||`<div class="empty">${empty}</div>`}</div></section>`;
+  const total=done.length+reqs.length+help.length+cq;
+  return `<div class="pagehead"><div><h2>รอคุณ ${total?`<span style="color:var(--bad)">${total} เรื่อง</span>`:""}</h2><p>เรื่องที่ต้องให้คุณตัดสินใจ ติ๊กเลือกแล้วกดยืนยันด้านล่างได้ทีละหลายรายการ หรือกดเปิดดูรายละเอียดก่อน</p></div></div>
+  ${cq?`<a class="banner warn" href="#checklist" style="text-decoration:none;display:block"><b>คำถามสั้นจาก CEO Office ${cq} ข้อ</b> · เปิดดูและติ๊กตอบ →</a>`:""}
+  ${help.length?sec("ทีมขอความช่วยเหลือ / ติดปัญหา","PIC ขอให้คุณช่วยหรือแจ้งว่าติดปัญหา",help,"help",""):""}
+  ${sec("ขออนุมัติ: เลื่อนวัน / ปิดงาน","อนุมัติได้จากที่นี่ หรือเปิดดูเพื่อไม่อนุมัติพร้อมเหตุผล",reqs,"req","ไม่มีคำขอที่รออยู่")}
+  ${sec("งานเสร็จแล้ว รอคุณยืนยัน","ตรวจผลงานแล้วติ๊กยืนยัน ถ้ายังไม่ผ่านให้เปิดดูแล้วกด Return",done,"done","ไม่มีงานรอยืนยัน")}`;
+}
 
 // ---------- Roadmap ----------
 function vRoadmap(){
@@ -1094,6 +1393,13 @@ function renderSheet(){
   if(S.open!=="new" && !t){ S.open=null; L.innerHTML=""; return; }
   const key=[S.open,S.mode,S.ptab,S.pcal&&(S.pcal.y+'-'+S.pcal.m),S.pday,S.psel,t&&(t.milestones||[]).length,t&&(t.milestones||[]).filter(m=>m.done).length,S.msRes&&(S.msRes.loading+'/'+S.msRes.items.length+'/'+S.msRes.q),t&&(t.qa||[]).length,t&&openQs(t).length,t&&(t.updates||[]).length,t&&(t.files||[]).length,t&&eff(t),t&&t.status,t&&S.appr[t.id]?.at,t&&S.req[t.id]?.at,t&&t.request?.at,isCeo(),Object.keys(S.profiles).length,S.pending.length].join("|");
   if(L.dataset.key===key && L.firstChild) return;
+  // Never rebuild a sheet under someone who is typing: forms stay as they are until saved or closed,
+  // and a task view waits until the cursor leaves the box. (Rebuilding moved focus and closed IME input.)
+  const ae=document.activeElement, sameKm=L.firstChild && L.dataset.km===S.open+"|"+S.mode;
+  const typingHere=ae && L.contains(ae) && (/^(TEXTAREA|SELECT)$/.test(ae.tagName) || (ae.tagName==="INPUT" && !/^(checkbox|radio|button|submit|file)$/.test(ae.type)));
+  const formMode=S.open==="new"||["edit","update","complete","timeline","close"].includes(S.mode);
+  if(sameKm && (formMode || typingHere)){ S.sheetStale=key; return; }
+  S.sheetStale=null;
   const keepScroll=L.querySelector(".sheet")?.scrollTop||0;
   L.dataset.key=key;
   let inner;
@@ -1515,17 +1821,27 @@ async function sendMail(p){
 }
 
 // ---------- events ----------
+document.addEventListener("change", ev=>{ const f=ev.target&&ev.target.dataset&&ev.target.dataset.dfilter; if(f){ S.dash=S.dash||{}; S.dash[f]=ev.target.value; S.dash.list=null; render(true); } });
+document.addEventListener("input", ev=>{
+  const wb=ev.target&&ev.target.closest&&ev.target.closest("#wkbody,#wksubj"); if(wb){ const b=$("#wkbody"); S.wkDraft={key:b.dataset.key,html:b.innerHTML,subj:$("#wksubj").value}; return; }
+  if(ev.target&&ev.target.id==="wkto"){ S.wkTo=ev.target.value; try{ localStorage.setItem("wkTo",S.wkTo); }catch(e){} const b=$("#wkbody"); if(b){ const p=b.querySelector("p"); if(p&&/^Dear /.test(p.textContent)) p.textContent=`Dear ${S.wkTo} ka,`; } } });
 document.addEventListener("click", async ev=>{
   if(ev.target.matches("input[data-sel]")){ const id=ev.target.dataset.sel; ev.target.checked?S.sel.add(id):S.sel.delete(id); render(true); return; }
   const z=ev.target.closest("[data-zoom]"); if(z){ ev.stopPropagation(); $("#lb").innerHTML=`<div class="lightbox" data-act="unzoom"><img src="${esc(z.dataset.zoom)}" alt=""></div>`; return; }
   if(ev.target.closest(".lightbox")){ $("#lb").innerHTML=""; return; }
   const dl=ev.target.closest("[data-dl]"); if(dl){ ev.stopPropagation(); downloadPacked(dl.dataset.dl,dl.dataset.dlname,dl.dataset.dltype); return; }
   if(ev.target.matches("input[data-msdone]")){ const t=S.tasks.find(x=>x.id===S.open); if(t){ const id=ev.target.dataset.msdone, v=ev.target.checked; guard(async()=>{ await tref(t.id).update({milestones:(t.milestones||[]).map(m=>m.id===id?{...m,done:v}:m)}); }); } return; }
-  const el=ev.target.closest("[data-act],[data-pitem],[data-pday],[data-pcalnav],[data-wscope],[data-ptab],[data-open],[data-update],[data-goto],[data-copy],[data-mail],[data-fpic],[data-fpillar],[data-ceotab],[data-fbu],[data-fstat],[data-sort],[data-calview],[data-calshow],[data-calnav],a[data-fs]");
+  const el=ev.target.closest("[data-act],[data-pitem],[data-pday],[data-pcalnav],[data-wscope],[data-ptab],[data-open],[data-update],[data-goto],[data-copy],[data-mail],[data-fpic],[data-fpillar],[data-ceotab],[data-fbu],[data-fstat],[data-sort],[data-calview],[data-ovall],[data-ovf],[data-dlist],[data-dclear],[data-wk],[data-wkscope],[data-calshow],[data-calnav],a[data-fs]");
   if(!el) return;
   if(el.dataset.fbu!==undefined){ S.f.bu=el.dataset.fbu; S.sel.clear(); render(true); return; }
   if(el.dataset.sort){ S.sort=el.dataset.sort; render(true); return; }
   if(el.dataset.fstat!==undefined){ S.f.status=el.dataset.fstat; render(true); return; }
+  if(el.dataset.ovf!==undefined){ S.ovF=el.dataset.ovf; render(true); return; }
+  if(el.dataset.ovall){ S.ovAll=S.ovAll||{}; S.ovAll[el.dataset.ovall]=!S.ovAll[el.dataset.ovall]; render(true); return; }
+  if(el.dataset.dlist){ S.dash=S.dash||{}; S.dash.list=S.dash.list===el.dataset.dlist?null:el.dataset.dlist; render(true); return; }
+  if(el.dataset.dclear){ S.dash={}; render(true); return; }
+  if(el.dataset.wk!==undefined){ const n=+el.dataset.wk; S.wkOff=n?(S.wkOff||0)+n:0; render(true); return; }
+  if(el.dataset.wkscope){ S.wkScope=el.dataset.wkscope; render(true); return; }
   if(el.dataset.calview){ S.calView=el.dataset.calview; try{ localStorage.setItem("calView",S.calView); }catch(e){} render(true); return; }
   if(el.dataset.calshow){ S.calShow=el.dataset.calshow; render(true); return; }
   if(el.dataset.calnav!==undefined){ const n=+el.dataset.calnav, now=new Date(); if(!n) S.cal={y:now.getFullYear(),m:now.getMonth()}; else { const d=new Date(S.cal.y,S.cal.m+n,1); S.cal={y:d.getFullYear(),m:d.getMonth()}; } render(true); return; }
@@ -1548,7 +1864,7 @@ document.addEventListener("click", async ev=>{
   if(el.dataset.mail){ el.disabled=true; try{ await sendMail(el.dataset.mail); toast("Email sent to "+el.dataset.mail); el.textContent="Sent"; }catch(e){ el.disabled=false; toast(e&&e.code==="not_granted"?"Outlook access wasn't allowed.":"Couldn't send. Check the Microsoft 365 connection."); } return; }
   const a=el.dataset.act, t=S.tasks.find(x=>x.id===S.open);
   if(a==="closecopy"){ $("#lb").innerHTML=""; return; }
-  if(a==="close"){ if(ev.target!==el && !el.classList.contains("x") && !el.classList.contains("btn")) return; S.open=null; S.mode="view"; render(true); return; }
+  if(a==="close"){ if(ev.target!==el && !el.classList.contains("x") && !el.classList.contains("btn")) return; if(el.classList.contains("scrim") && S.downOn!==el) return; S.open=null; S.mode="view"; render(true); return; }
   if(a==="back"){ if(S.open==="new"){S.open=null;} S.mode="view"; render(true); return; }
   if(a==="cqaddrow"){ addCqText($("#cq_new")?.value); return; }
   if(a==="cqnew"){ const q=S.ceoq.find(x=>x.id===el.dataset.q); if(!q) return; S.cqLink=q.id; S.cqPrefill=q.text; S.open="new"; S.mode="edit"; render(true); return; }
@@ -1559,12 +1875,12 @@ document.addEventListener("click", async ev=>{
   if(a==="approve"||a==="return"){ const c=$("#ceocomment").value.trim(); if(a==="return"&&!c){ $("#decerr").textContent="Say what's missing so the PIC knows what to fix."; return; }
     el.disabled=true; try{ await decide(t,a==="approve"?"approved":"returned",c); toast(a==="approve"?"Confirmed":"Returned to PIC"); render(true); }catch(e){ el.disabled=false; $("#decerr").textContent="Couldn't save your decision. Only the CEO account set in Setup can approve."; } return; }
   if(a==="reqapprove"||a==="reqreject"){ el.disabled=true; try{ await decideRequest(t,a==="reqapprove"?"approved":"rejected",$("#reqcomment").value.trim()); toast(a==="reqapprove"?"Request approved":"Request rejected"); render(true); }catch(e){ el.disabled=false; $("#reqerr").textContent="Couldn't save your decision."; } return; }
-  if(a==="selall"){ const list=S.tasks.filter(x=>S.ceoTab==="done"?eff(x)==="submitted":(pendingReq(x)&&!isCancelled(x))); list.forEach(x=>S.sel.add(x.id)); render(true); return; }
+  if(a==="selall"){ const kind=el.dataset.kind||S.ceoTab; const list=S.tasks.filter(x=>kind==="done"?eff(x)==="submitted":(pendingReq(x)&&!isCancelled(x))); list.forEach(x=>S.sel.add(x.id)); render(true); return; }
   if(a==="clearsel"){ S.sel.clear(); render(true); return; }
   if(a==="bulkapprove"){ el.disabled=true; el.textContent="Approving…"; let n=0, fail=0;
     const ids=[...S.sel];
     for(const id of ids){ const x=S.tasks.find(y=>y.id===id); if(!x) continue;
-      try{ if(S.ceoTab==="done"&&eff(x)==="submitted"){ await decide(x,"approved",""); n++; } else if(S.ceoTab==="req"&&pendingReq(x)){ await decideRequest(x,"approved",""); n++; } }catch(e){ fail++; } }
+      try{ if(eff(x)==="submitted" && (S.ceoTab==="done"||route()==="waiting")){ await decide(x,"approved",""); n++; } else if(pendingReq(x) && (S.ceoTab==="req"||route()==="waiting")){ await decideRequest(x,"approved",""); n++; } }catch(e){ fail++; } }
     S.sel.clear(); toast(`Confirmed ${n}${fail?`, ${fail} failed`:""}`); render(true); return; }
   if(a==="savenames"){ const picked=[...document.querySelectorAll("#namepick input:checked")].map(i=>i.value); const own=$("#ownname").value.trim(); if(own) picked.push(...splitNames(own));
     if(!picked.length){ $("#nameerr").textContent="Pick at least one name."; return; }
@@ -1612,6 +1928,13 @@ document.addEventListener("click", async ev=>{
   if(a==="previewceo"){ S.previewCeo=true; S.sel.clear(); S.open=null; location.hash="ceo"; render(true); window.scrollTo(0,0); return; }
   if(a==="exitpreview"){ S.previewCeo=false; S.sel.clear(); S.open=null; subAppr(); location.hash="follow"; render(true); return; }
   if(a==="exportall"){ exportAll(el); return; }
+  if(a==="wkreset"){ ev.preventDefault?.(); S.wkDraft=null; render(true); return; }
+  if(a==="wkcopy"){ const b=$("#wkbody"), html=b.innerHTML, text=b.innerText;
+    try{ if(window.ClipboardItem) await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([text],{type:"text/plain"})})]); else await navigator.clipboard.writeText(text); $("#wkmsg").textContent="Copied. Paste it into a new Outlook email."; }
+    catch(e){ const r=document.createRange(); r.selectNodeContents(b); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); $("#wkmsg").textContent="Selected: press Ctrl+C to copy."; }
+    return; }
+  if(a==="wkmail"){ const subj=$("#wksubj").value, text=$("#wkbody").innerText; const href="mailto:?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(text);
+    if(href.length>1900) $("#wkmsg").textContent="The email is long, so Outlook may cut it. Use Copy email instead."; location.href=href; return; }
   if(a==="golive"){ const v=el.dataset.v==="1"; try{ await S.db.doc("config/settings").set({live:v,liveAt:v?nowIso():""}); toast(v?"Portal is live":"Back to preparing data"); }catch(e){ toast("Only the portal owner can change this."); } return; }
   if(a==="setceo"){ try{ await S.db.doc("config/roles").set({...S.roles,ceoId:el.dataset.id,setAt:nowIso(),setBy:S.me.id}); toast("CEO approver set"); }catch(e){ toast("Only the portal owner can set the CEO."); } return; }
   if(a==="findfolder"){ const q=$("#foldersearch").value.trim(); const box=$("#folderhits"); if(!q||!box) return; box.hidden=false; box.innerHTML=`<div class="empty">Searching…</div>`;
@@ -1647,7 +1970,10 @@ document.addEventListener("dragover", ev=>{ const d=ev.target.closest&&ev.target
 document.addEventListener("dragleave", ev=>{ if(!ev.relatedTarget) document.querySelectorAll("[data-drop]").forEach(x=>x.classList.remove("over")); });
 document.addEventListener("drop", ev=>{ const d=ev.target.closest&&ev.target.closest("[data-drop],.sheet"); document.querySelectorAll("[data-drop]").forEach(x=>x.classList.remove("over")); if(!d||!S.open||S.open==="new") return; ev.preventDefault(); const t=S.tasks.find(x=>x.id===S.open); const fl=[...(ev.dataTransfer?.files||[])]; if(t&&fl.length) handleFiles(fl,t); });
 document.addEventListener("keydown", ev=>{ if(ev.key==="Enter"&&!ev.shiftKey&&!ev.isComposing&&ev.target.id==="cq_new"){ ev.preventDefault(); addCqText(ev.target.value); } });
-document.addEventListener("keydown", ev=>{ if(ev.key==="Escape"){ if($("#lb").innerHTML){ $("#lb").innerHTML=""; return; } if(S.open){ S.open=null; S.mode="view"; render(true); } } });
+// Close by clicking the dark backdrop only when the press also started there (not when selecting text and releasing outside).
+document.addEventListener("mousedown", ev=>{ S.downOn=ev.target; }, true);
+document.addEventListener("focusout", ()=>{ setTimeout(()=>{ if(S.sheetStale && !["edit","update","complete","timeline","close"].includes(S.mode) && S.open!=="new"){ const ae=document.activeElement, L=$("#layer"); if(!(ae&&L&&L.contains(ae)&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))) renderSheet(); } },150); });
+addEventListener("keydown", ev=>{ if(ev.key==="Escape"){ if($("#lb").innerHTML){ $("#lb").innerHTML=""; return; } if(S.open){ S.open=null; S.mode="view"; render(true); } } });
 
 async function exportAll(btn){
   if(!S.db){ toast("The task list isn't loaded yet."); return; }
