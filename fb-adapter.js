@@ -38,30 +38,38 @@
   #fbgate .or:before,#fbgate .or:after{content:"";flex:1;height:1px;background:#e1e7e4}
   #fbgate .err{color:#c0392b;font-size:12.5px;min-height:18px;margin-top:10px}
   #fbgate .ok{color:#1f7a55}
+  #fbgate [hidden]{display:none!important}
+  #fbgate .lnkp{background:#fff6e0;border:1px solid #f0d9a8;color:#6b4e12;border-radius:10px;padding:10px 12px;margin:14px 0 0;font-size:12.5px}
+  #fbgate #fbms{display:flex;align-items:center;justify-content:center}
   #fbgate .lnk{background:none;border:0;color:#0b6b55;width:auto;padding:0;margin:10px 0 0;font-weight:600;font-size:12.5px}
   #fbuser{position:fixed;right:12px;bottom:12px;z-index:50;background:#fff;border:1px solid #e1e7e4;border-radius:999px;padding:5px 6px 5px 12px;font:12px Inter,system-ui,sans-serif;color:#46534d;display:flex;gap:8px;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.08)}
   #fbuser button{border:1px solid #e1e7e4;background:#f4f6f5;border-radius:999px;padding:4px 10px;font:inherit;font-weight:600;cursor:pointer;color:#14201b}
   @media print{#fbuser{display:none}}`;
   function el(html) { const d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstChild; }
   (function () { const st = document.createElement("style"); st.textContent = css; (document.head || document.documentElement).appendChild(st); })();
-  let gate;
+  let gate, pendingMs = null;
+  const MSON = !!(C.microsoft && C.microsoft.enabled);
   function buildGate() {
     if (gate) return gate;
     gate = el(`<div id="fbgate" hidden><form class="card" id="fbform" autocomplete="on">
       <div class="logo">24X</div><h1>CEO Follow-up</h1>
       <p>Sign in to see and update CEO-assigned tasks. Ask the CEO Office if you need access.</p>
-      ${C.microsoft && C.microsoft.enabled ? `<button type="button" id="fbms">Sign in with Microsoft (24SLG)</button><div class="or">or</div>` : ""}
+      ${MSON ? `<button type="button" id="fbms"><svg width="16" height="16" viewBox="0 0 21 21" aria-hidden="true" style="vertical-align:-3px;margin-right:8px"><rect width="10" height="10" fill="#f25022"/><rect x="11" width="10" height="10" fill="#7fba00"/><rect y="11" width="10" height="10" fill="#00a4ef"/><rect x="11" y="11" width="10" height="10" fill="#ffb900"/></svg>Sign in with Microsoft (24SLG)</button>
+      <p class="lnkp" id="fblinkmsg" hidden></p>
+      <button type="button" class="lnk" id="fbpwtoggle">Sign in with email and password instead</button>` : ""}
+      <div id="fbpwbox"${MSON ? " hidden" : ""}>
       <label for="fbemail">Work email</label><input id="fbemail" type="email" autocomplete="username" required>
       <label for="fbpw">Password</label><input id="fbpw" type="password" autocomplete="current-password" required>
-      <button type="submit" id="fbgo"${C.microsoft && C.microsoft.enabled ? ' class="alt"' : ""}>Sign in</button>
-      <button type="button" class="lnk" id="fbforgot">Forgot password?</button>
+      <button type="submit" id="fbgo"${MSON ? ' class="alt"' : ""}>Sign in</button>
+      <button type="button" class="lnk" id="fbforgot">Forgot password?</button></div>
       <div class="err" id="fberr" role="alert"></div></form></div>`);
     document.body.appendChild(gate);
     const err = gate.querySelector("#fberr");
-    const msg = e => ({ "auth/invalid-credential": "Email or password is not correct.", "auth/wrong-password": "Email or password is not correct.", "auth/user-not-found": "Email or password is not correct.", "auth/too-many-requests": "Too many tries. Wait a few minutes, or use Forgot password.", "auth/user-disabled": "This account is switched off. Ask the CEO Office.", "auth/popup-closed-by-user": "Sign-in window was closed.", "auth/network-request-failed": "No connection. Check the internet and try again." })[e && e.code] || "Could not sign in. Try again.";
+    const msg = e => ({ "auth/invalid-credential": "Email or password is not correct.", "auth/wrong-password": "Email or password is not correct.", "auth/user-not-found": "Email or password is not correct.", "auth/too-many-requests": "Too many tries. Wait a few minutes, or use Forgot password.", "auth/user-disabled": "This account is switched off. Ask the CEO Office.", "auth/popup-closed-by-user": "Sign-in window was closed.", "auth/popup-blocked": "The browser blocked the sign-in window. Allow pop-ups for this site and try again.", "auth/unauthorized-domain": "This web address is not allowed yet. Ask the CEO Office to add it in Firebase > Authentication > Settings > Authorized domains.", "auth/network-request-failed": "No connection. Check the internet and try again." })[e && e.code] || "Could not sign in. Try again.";
     gate.querySelector("#fbform").onsubmit = async ev => {
       ev.preventDefault(); const b = gate.querySelector("#fbgo"); b.disabled = true; err.className = "err"; err.textContent = "";
-      try { await auth.signInWithEmailAndPassword(lc(gate.querySelector("#fbemail").value), gate.querySelector("#fbpw").value); }
+      try { const r = await auth.signInWithEmailAndPassword(lc(gate.querySelector("#fbemail").value), gate.querySelector("#fbpw").value);
+        if (pendingMs && r.user) { try { await r.user.linkWithCredential(pendingMs); } catch (e) {} pendingMs = null; } }
       catch (e) { err.textContent = msg(e); }
       b.disabled = false;
     };
@@ -75,8 +83,22 @@
     if (ms) ms.onclick = async () => {
       const p = new firebase.auth.OAuthProvider("microsoft.com");
       p.setCustomParameters(Object.assign({ prompt: "select_account" }, C.microsoft.tenant ? { tenant: C.microsoft.tenant } : {}));
-      try { await auth.signInWithPopup(p); } catch (e) { err.textContent = msg(e); }
+      err.className = "err"; err.textContent = "";
+      try { await auth.signInWithPopup(p); }
+      catch (e) {
+        if (e && e.code === "auth/account-exists-with-different-credential") {
+          // Same email already has a password account: sign in once with the password to join the two, so tasks and roles stay the same.
+          pendingMs = e.credential || null;
+          const box = gate.querySelector("#fbpwbox"); box.hidden = false; gate.querySelector("#fbpwtoggle").hidden = true;
+          if (e.email || (e.customData && e.customData.email)) gate.querySelector("#fbemail").value = lc(e.email || e.customData.email);
+          const m = gate.querySelector("#fblinkmsg"); m.hidden = false;
+          m.textContent = "One-time step: this email already has a portal password. Sign in with it once below, and from then on Microsoft sign-in will work by itself. Forgot it? Use Forgot password.";
+          gate.querySelector("#fbpw").focus();
+        } else err.textContent = msg(e);
+      }
     };
+    const tg = gate.querySelector("#fbpwtoggle");
+    if (tg) tg.onclick = () => { gate.querySelector("#fbpwbox").hidden = false; tg.hidden = true; gate.querySelector("#fbemail").focus(); };
     return gate;
   }
   function showGate(text) { buildGate(); gate.hidden = false; const e = gate.querySelector("#fberr"); e.className = "err"; e.textContent = text || ""; }
@@ -89,7 +111,7 @@
     await domReady;
     if (me && (!u || u.uid !== me.uid)) { location.reload(); return; }
     if (!u) { showGate(); return; }
-    const email = lc(u.email);
+    const email = lc(u.email || ((u.providerData || []).find(x => x && x.email) || {}).email);
     try { await fs.doc("config/roles").get(); }
     catch (e) {
       await auth.signOut();
