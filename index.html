@@ -1398,7 +1398,7 @@ function renderSheet(){
   const ae=document.activeElement, sameKm=L.firstChild && L.dataset.km===S.open+"|"+S.mode;
   const typingHere=ae && L.contains(ae) && (/^(TEXTAREA|SELECT)$/.test(ae.tagName) || (ae.tagName==="INPUT" && !/^(checkbox|radio|button|submit|file)$/.test(ae.type)));
   const formMode=S.open==="new"||["edit","update","complete","timeline","close"].includes(S.mode);
-  if(sameKm && (formMode || typingHere)){ S.sheetStale=key; return; }
+  if(sameKm && (formMode || typingHere)){ S.sheetStale=key; refreshDrops(L); return; }
   S.sheetStale=null;
   const keepScroll=L.querySelector(".sheet")?.scrollTop||0;
   L.dataset.key=key;
@@ -1581,11 +1581,19 @@ function qEmail(t,q){
   const to=[...picList(t)].map(emailFor).filter(Boolean).join("; ");
   return `To: ${to||"(PIC email not set)"}\nSubject: [24X Follow-up] CEO question on ${t.ref} ${t.topic}\n\nHi ${t.pic||""},\n\nThe CEO asked about ${t.ref} ${t.topic}:\n\n"${q.text}"\n\nPlease reply in the 24X Follow-up portal (My tasks > ${t.ref} > Questions and comments).\n\nThank you,\nCEO Office`;
 }
+function refreshDrops(L){
+  L.querySelectorAll(".drop[data-drop]").forEach(d=>{ const inp=d.querySelector('input[type="file"]'); if(!inp) return;
+    const ae=document.activeElement; if(ae&&d.contains(ae)&&ae!==inp) return;
+    const lk=d.querySelector('[id$="_link"]'), open=lk&&!lk.hidden, u=open&&d.querySelector('[id$="_url"]').value, n=open&&d.querySelector('[id$="_name"]').value;
+    const w=document.createElement("div"); w.innerHTML=uploader(inp.id); const nd=w.firstElementChild; d.replaceWith(nd);
+    if(open){ nd.querySelector('[id$="_link"]').hidden=false; nd.querySelector('[id$="_url"]').value=u; nd.querySelector('[id$="_name"]').value=n; } });
+}
 function uploader(id){
-  const pend=S.pending.filter(p=>p.task===S.open);
+  const pend=S.pending.filter(p=>p.task===S.open), done=(S.justAdded||[]).filter(x=>x.task===S.open&&Date.now()-x.t<36e5);
   return `<div class="drop" data-drop="1"><div class="actions"><label class="btn sm" for="${id}">Choose files</label><input type="file" id="${id}" multiple hidden><button class="btn sm" type="button" data-act="addlink" data-target="${id}">Add a link</button><span class="hint" style="align-self:center">or drag files here</span></div>
     <div class="hint">Any file type up to ${(window.PORTAL_CONFIG||{}).maxFileMB||5} MB. Pictures show as images; other files download when opened. Bigger files: put them in SharePoint and use Add a link.</div>
-    ${pend.length?`<div class="files">${pend.map(p=>`<span class="fchip"><b>${p.err?"ERR":"…"}</b><span>${esc(p.name)}${p.err?": "+esc(p.err):" uploading"}</span></span>`).join("")}</div>`:""}
+    ${pend.length?`<div class="files">${pend.map(p=>`<span class="fchip"><b>${p.err?"ERR":"…"}</b><span>${esc(p.name)}${p.err?": "+esc(p.err):" uploading…"}</span></span>`).join("")}</div>`:""}
+    ${done.length?`<div class="files">${done.map(x=>`<span class="fchip" style="border-color:var(--ok)"><b style="color:var(--ok)">✓</b><span>${esc(x.name)} attached</span></span>`).join("")}</div>`:""}
     <div class="fld" id="${id}_link" hidden><input id="${id}_url" placeholder="https://24group.sharepoint.com/…"><input id="${id}_name" placeholder="Name, e.g. Signed SOP v2"><div><button class="btn sm primary" type="button" data-act="savelink" data-target="${id}">Add link</button></div></div></div>`;
 }
 function prevUpdates(t){
@@ -1803,7 +1811,7 @@ async function handleFiles(files,t){
       const cur=S.tasks.find(x=>x.id===t.id)||t;
       await tref(t.id).update(S.live?{files:[...(cur.files||[]),f],updates:[...(cur.updates||[]),{at:f.at,by:S.me.id,kind:"File added",text:f.name}],lastUpdateAt:f.at}:{files:[...(cur.files||[]),f]});
       cur.files=[...(cur.files||[]),f];
-      S.pending=S.pending.filter(x=>x!==p);
+      S.pending=S.pending.filter(x=>x!==p); (S.justAdded=S.justAdded||[]).push({task:t.id,name:f.name,t:Date.now()});
     }catch(e){ p.err=(e&&e.message)||"upload failed"; if(e&&e.code==="not_granted") p.err="Microsoft 365 access wasn't allowed"; else if(e&&e.code==="tool_error") p.err="SharePoint refused it (check the folder is shared with you)"; setTimeout(()=>{S.pending=S.pending.filter(x=>x!==p); render();},9000); }
     render();
   }
@@ -1811,7 +1819,7 @@ async function handleFiles(files,t){
 async function addLink(t,url,nm){
   if(!/^https?:\/\//i.test(url)){ toast("Paste a full link starting with https://"); return false; }
   const f={kind:"link",url,name:nm||url.split("/").pop().split("?")[0]||"Link",type:"",by:S.me.id,at:nowIso()};
-  return guard(async()=>{ await tref(t.id).update(S.live?{files:[...(t.files||[]),f],updates:[...(t.updates||[]),{at:f.at,by:S.me.id,kind:"Link added",text:f.name}],lastUpdateAt:f.at}:{files:[...(t.files||[]),f]}); toast("Link added"); });
+  return guard(async()=>{ await tref(t.id).update(S.live?{files:[...(t.files||[]),f],updates:[...(t.updates||[]),{at:f.at,by:S.me.id,kind:"Link added",text:f.name}],lastUpdateAt:f.at}:{files:[...(t.files||[]),f]}); (S.justAdded=S.justAdded||[]).push({task:t.id,name:f.name,t:Date.now()}); toast("Link added"); render(); });
 }
 async function sendMail(p){
   const em=emailFor(p), arr=(reminderGroups().find(x=>x[0]===p)||[])[1]||[]; if(!em||!arr.length) return false;
