@@ -20,7 +20,7 @@ window.PORTAL_CONFIG = {
   ownerEmails: ["nutthanit.t@24slg.com", "ceooffice.24slg@gmail.com"],
 
   // 3) Optional: sign in with the 24SLG Microsoft account (phase 2, after IT registers the app).
-  microsoft: { enabled: true, tenant: "f97b46fd-4e20-4cb4-9376-689ab856a11b" },   // tenant = Directory (tenant) ID from Azure
+  microsoft: { enabled: true, tenant: "858f8159-0aa6-426c-ad3b-4caf0fcd9097" },   // tenant = Directory (tenant) ID from Azure
 
   // 4) Optional: SharePoint folder for large documents (shown as a hint on the Files panel).
   sharepointFolder: "",
