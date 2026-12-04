@@ -187,6 +187,9 @@ section.block{display:flex;flex-direction:column;gap:10px}
 .fchip b{font-family:var(--f-mono);font-size:10.5px;color:var(--accent);font-weight:600}
 .fchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.gimg,.gdoc{position:relative;display:inline-block}.gimg{display:block}.gdoc{padding-right:14px;margin-right:4px}.gdoc .frm{right:0}
+.frm{position:absolute;top:-7px;right:-7px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink2);font-size:12px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.frm:hover{background:var(--bad);color:#fff;border-color:var(--bad)}
 .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:9px;border:1px solid var(--line);cursor:zoom-in;max-width:100%;background:var(--sunk)}
 .actionbar{position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--ink);color:var(--bg);padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 .actionbar .in{max-width:1100px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
@@ -616,6 +619,14 @@ function thumbs(t,max=4){
   if(!fs.length) return "";
   return `<div class="thumbs">${imgs.slice(0,max).map(f=>`<img src="${esc(f.url)}" alt="${esc(f.name)}" data-zoom="${esc(f.url)}" loading="lazy">`).join("")}${docs.slice(0,3).map(fileChip).join("")}${fs.length>max+3?`<span class="hint">+${fs.length-max-3} more</span>`:""}</div>`;
 }
+const canRm = t => !!t && canWrite() && (!!myRole(t) || isCeo()); // PIC, support or CEO only
+const rmBtn = f => `<button type="button" class="frm" data-rmfile="${esc(f.url)}" title="Remove ${esc(f.name)}" aria-label="Remove ${esc(f.name)}">✕</button>`;
+async function removeFile(t,url){
+  const f=(t.files||[]).find(x=>x.url===url); if(!f||!canRm(t)) return;
+  if(!confirm(`ลบไฟล์นี้ออกจากงานใช่ไหม?\n\n"${f.name}"\n\nลบแล้วกู้คืนไม่ได้ ต้องอัปโหลดใหม่`)) return;
+  const at=nowIso(), files=(t.files||[]).filter(x=>x.url!==url);
+  return guard(async()=>{ await tref(t.id).update({files,updates:[...(t.updates||[]),{at,by:S.me.id,kind:"File removed",text:f.name}]}); S.justAdded=(S.justAdded||[]).filter(x=>!(x.task===t.id&&x.name===f.name)); toast("File removed"); });
+}
 const fileChip = f => f.kind==="packed" ? `<button type="button" class="fchip" data-dl="${esc(f.url)}" data-dlname="${esc(f.name)}" data-dltype="${esc(f.type||"")}" title="Download ${esc(f.name)}"><b>${esc(extOf(f))}</b><span>${esc(f.name)}</span></button>` : `<a class="fchip" href="${esc(f.url)}" target="_blank" rel="noopener" title="${esc(f.name)}"><b>${esc(f.kind==="link"?"LINK":extOf(f))}</b><span>${esc(f.name)}</span></a>`;
 function dueText(t){
   const h=health(t), tg=h.target;
@@ -1004,7 +1015,7 @@ document.addEventListener("click", ()=>ovTip(null), true);
 
 
 // ---------- Weekly email (CEO Office summary of the week's updates) ----------
-const SKIPKIND=/^(File added|Link added|Created|Brief edited)$/i;
+const SKIPKIND=/^(File added|File removed|Link added|Created|Brief edited)$/i;
 function weekRange(off){ const d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-((d.getDay()+6)%7)+7*(off||0)); const e=new Date(d); e.setDate(e.getDate()+6); return [d,e]; }
 function weekLabel(a){ const f=new Date(a); f.setDate(f.getDate()+4); const M=x=>x.toLocaleDateString("en-GB",{month:"short"});
   return a.getMonth()===f.getMonth()?`${a.getDate()} - ${f.getDate()} ${M(f)} ${f.getFullYear()}`:`${a.getDate()} ${M(a)} - ${f.getDate()} ${M(f)} ${f.getFullYear()}`; }
@@ -1485,8 +1496,8 @@ function sheetTask(t){
       <dt>Links</dt><dd>${linkify(c.deliverableLinks)||"—"}</dd>
       <dt>Stakeholder meeting</dt><dd>${c.meetingRequired&&c.meeting?`${fmtD(c.meeting.date)} with ${esc(c.meeting.attendees)}\n${esc(c.meeting.outcome)}`:"Not required"}</dd></dl></div>`:""}
     <div class="card"><h4>Files and pictures (${fs.length})</h4>
-      ${imgs.length?`<div class="gallery">${imgs.map(f=>`<img src="${esc(f.url)}" alt="${esc(f.name)}" data-zoom="${esc(f.url)}" loading="lazy">`).join("")}</div>`:""}
-      ${docs.length?`<div class="thumbs">${docs.map(fileChip).join("")}</div>`:""}
+      ${imgs.length?`<div class="gallery">${imgs.map(f=>`<div class="gimg"><img src="${esc(f.url)}" alt="${esc(f.name)}" data-zoom="${esc(f.url)}" loading="lazy">${canRm(t)?rmBtn(f):""}</div>`).join("")}</div>`:""}
+      ${docs.length?`<div class="thumbs">${docs.map(f=>`<span class="gdoc">${fileChip(f)}${canRm(t)?rmBtn(f):""}</span>`).join("")}</div>`:""}
       ${!fs.length?`<p class="hint" style="margin:0">No files yet.</p>`:""}
       ${act?uploader("tf_files"):""}</div>
     <div class="card"><h4>Brief</h4><dl class="kv">
@@ -1857,11 +1868,12 @@ document.addEventListener("click", async ev=>{
   if(ev.target.closest(".lightbox")){ $("#lb").innerHTML=""; return; }
   const dl=ev.target.closest("[data-dl]"); if(dl){ ev.stopPropagation(); downloadPacked(dl.dataset.dl,dl.dataset.dlname,dl.dataset.dltype); return; }
   if(ev.target.matches("input[data-msdone]")){ const t=S.tasks.find(x=>x.id===S.open); if(t){ const id=ev.target.dataset.msdone, v=ev.target.checked; guard(async()=>{ await tref(t.id).update({milestones:(t.milestones||[]).map(m=>m.id===id?{...m,done:v}:m)}); }); } return; }
-  const el=ev.target.closest("[data-act],[data-pitem],[data-pday],[data-pcalnav],[data-wscope],[data-ptab],[data-open],[data-update],[data-goto],[data-copy],[data-mail],[data-fpic],[data-fpillar],[data-ceotab],[data-fbu],[data-fstat],[data-sort],[data-calview],[data-ovall],[data-ovf],[data-dlist],[data-dclear],[data-wk],[data-wkscope],[data-calshow],[data-calnav],a[data-fs]");
+  const el=ev.target.closest("[data-act],[data-pitem],[data-pday],[data-pcalnav],[data-wscope],[data-ptab],[data-open],[data-update],[data-goto],[data-copy],[data-mail],[data-fpic],[data-fpillar],[data-ceotab],[data-fbu],[data-fstat],[data-sort],[data-calview],[data-ovall],[data-ovf],[data-rmfile],[data-dlist],[data-dclear],[data-wk],[data-wkscope],[data-calshow],[data-calnav],a[data-fs]");
   if(!el) return;
   if(el.dataset.fbu!==undefined){ S.f.bu=el.dataset.fbu; S.sel.clear(); render(true); return; }
   if(el.dataset.sort){ S.sort=el.dataset.sort; render(true); return; }
   if(el.dataset.fstat!==undefined){ S.f.status=el.dataset.fstat; render(true); return; }
+  if(el.dataset.rmfile){ const t=S.tasks.find(x=>x.id===S.open); if(t) await removeFile(t,el.dataset.rmfile); return; }
   if(el.dataset.ovf!==undefined){ S.ovF=el.dataset.ovf; render(true); return; }
   if(el.dataset.ovall){ S.ovAll=S.ovAll||{}; S.ovAll[el.dataset.ovall]=!S.ovAll[el.dataset.ovall]; render(true); return; }
   if(el.dataset.dlist){ S.dash=S.dash||{}; S.dash.list=S.dash.list===el.dataset.dlist?null:el.dataset.dlist; render(true); return; }
